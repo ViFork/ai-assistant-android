@@ -32,6 +32,14 @@ class SettingsRepository(
         sharedPreferences.edit().putString("active_language_code", languageCode).apply()
     }
 
+    fun getSttLanguageCode(): String = sharedPreferences.getString("stt_language_code", null)
+        ?: getActiveLanguageCode().takeIf { it.isNotBlank() }
+        ?: "en"
+
+    fun setSttLanguageCode(languageCode: String) {
+        sharedPreferences.edit().putString("stt_language_code", languageCode).apply()
+    }
+
     fun saveKeys(
         youtubeApiKey: String,
         chatApiKey: String,

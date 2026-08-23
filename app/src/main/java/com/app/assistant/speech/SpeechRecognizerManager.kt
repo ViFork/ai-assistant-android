@@ -425,7 +425,12 @@ class SpeechRecognizerManager(
             val speechRecognizerIntent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
                 putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
-                putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
+                val sttLanguage = settingsRepository.getSttLanguageCode()
+                if (sttLanguage.equals("auto", ignoreCase = true)) {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault())
+                } else {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, sttLanguage)
+                }
             }
 
             recognizer.setRecognitionListener(object : RecognitionListener {
@@ -651,15 +656,19 @@ class SpeechRecognizerManager(
     }
 
     private suspend fun transcribeWithGroq(wavBytes: ByteArray): String = withContext(Dispatchers.IO) {
-        val requestBody = okhttp3.MultipartBody.Builder()
+        val sttLanguage = settingsRepository.getSttLanguageCode()
+        val formBuilder = okhttp3.MultipartBody.Builder()
             .setType(okhttp3.MultipartBody.FORM)
             .addFormDataPart("model", com.app.assistant.config.SpeechConfig.GroqWhisper.MODEL)
             .addFormDataPart(
-                "file", 
-                "speech.wav", 
+                "file",
+                "speech.wav",
                 wavBytes.toRequestBody("audio/wav".toMediaType())
             )
-            .build()
+        if (!sttLanguage.equals("auto", ignoreCase = true)) {
+            formBuilder.addFormDataPart("language", sttLanguage)
+        }
+        val requestBody = formBuilder.build()
 
         val apiKey = com.app.assistant.config.SpeechConfig.GroqWhisper.getApiKey(settingsRepository)
         val request = okhttp3.Request.Builder()

@@ -236,6 +236,7 @@ fun SettingsScreenContent(
     var provider by rememberSaveable { mutableStateOf(initialProvider) }
     var model by rememberSaveable { mutableStateOf(initialModel) }
     var sttMode by rememberSaveable { mutableStateOf(initialSttMode) }
+    val sttLanguageCode by settingsViewModel.sttLanguageCode.collectAsState()
     var ttsMode by rememberSaveable { mutableStateOf(initialTtsMode) }
 
     var showQrScanner by remember { mutableStateOf(false) }
@@ -862,6 +863,13 @@ fun SettingsScreenContent(
                         },
                         title = stringResource(id = R.string.use_api_stt),
                         description = stringResource(id = R.string.api_stt_desc) + " (Configured: ${SpeechConfig.ACTIVE_STT_PROVIDER})"
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    SttLanguagePicker(
+                        selectedLanguage = sttLanguageCode,
+                        onLanguageSelected = { settingsViewModel.updateSttLanguageCode(it) }
                     )
 
                     Spacer(modifier = Modifier.height(8.dp))
@@ -1657,6 +1665,114 @@ fun StatusBadge(
                 fontWeight = FontWeight.Bold,
                 color = contentColor
             )
+        }
+    }
+}
+
+// Languages supported by the multilingual Parakeet v3 model (25 European languages).
+// "auto" lets the system/native recognizer pick based on the device locale.
+private val STT_LANGUAGE_OPTIONS = listOf(
+    "auto" to "Auto (device language)",
+    "fr" to "French",
+    "en" to "English",
+    "de" to "German",
+    "es" to "Spanish",
+    "pt" to "Portuguese",
+    "it" to "Italian",
+    "nl" to "Dutch",
+    "ru" to "Russian",
+    "uk" to "Ukrainian",
+    "pl" to "Polish",
+    "sv" to "Swedish",
+    "da" to "Danish",
+    "nb" to "Norwegian",
+    "fi" to "Finnish",
+    "et" to "Estonian",
+    "lv" to "Latvian",
+    "lt" to "Lithuanian",
+    "cs" to "Czech",
+    "sk" to "Slovak",
+    "sl" to "Slovenian",
+    "hr" to "Croatian",
+    "bg" to "Bulgarian",
+    "el" to "Greek",
+    "hu" to "Hungarian",
+    "mt" to "Maltese"
+)
+
+@Composable
+fun SttLanguagePicker(
+    selectedLanguage: String,
+    onLanguageSelected: (String) -> Unit
+) {
+    var expanded by remember { mutableStateOf(false) }
+    val displayName = STT_LANGUAGE_OPTIONS.firstOrNull { it.first == selectedLanguage }?.second
+        ?: selectedLanguage.uppercase()
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
+        color = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { expanded = true }
+                    .padding(horizontal = 14.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_translate),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(24.dp)
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(id = R.string.stt_language_title),
+                        style = MaterialTheme.typography.bodyLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Text(
+                        text = stringResource(id = R.string.stt_language_desc, displayName),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f)
+                    )
+                }
+                Icon(
+                    painter = painterResource(id = R.drawable.ic_arrow_drop_down),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+            DropdownMenu(
+                expanded = expanded,
+                onDismissRequest = { expanded = false }
+            ) {
+                STT_LANGUAGE_OPTIONS.forEach { (code, name) ->
+                    DropdownMenuItem(
+                        text = { Text(name) },
+                        onClick = {
+                            onLanguageSelected(code)
+                            expanded = false
+                        },
+                        trailingIcon = if (code == selectedLanguage) {
+                            {
+                                Icon(
+                                    imageVector = Icons.Default.Check,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                        } else null
+                    )
+                }
+            }
         }
     }
 }

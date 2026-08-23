@@ -61,6 +61,9 @@ class SettingsViewModel(
     private val _activeLanguageCode = MutableStateFlow(settingsRepository.getActiveLanguageCode())
     val activeLanguageCode: StateFlow<String> = _activeLanguageCode.asStateFlow()
 
+    private val _sttLanguageCode = MutableStateFlow(settingsRepository.getSttLanguageCode())
+    val sttLanguageCode: StateFlow<String> = _sttLanguageCode.asStateFlow()
+
     private val _downloadedTranslationLanguages = MutableStateFlow<Set<String>>(emptySet())
     val downloadedTranslationLanguages: StateFlow<Set<String>> = _downloadedTranslationLanguages.asStateFlow()
 
@@ -492,6 +495,11 @@ class SettingsViewModel(
     fun updateActiveLanguageCode(languageCode: String) {
         _activeLanguageCode.value = languageCode
         settingsRepository.setActiveLanguageCode(languageCode)
+    }
+
+    fun updateSttLanguageCode(languageCode: String) {
+        _sttLanguageCode.value = languageCode
+        settingsRepository.setSttLanguageCode(languageCode)
     }
 
     fun refreshDownloadedTranslationModels() {

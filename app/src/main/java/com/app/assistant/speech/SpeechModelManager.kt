@@ -23,24 +23,24 @@ class SpeechModelManager(private val context: Context) {
 
     private val modelFiles = listOf(
         ModelFileDesc(
-            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/main/encoder.int8.onnx",
+            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main/encoder.int8.onnx",
             localName = "parakeet-encoder.onnx",
-            sizeBytes = 652184296L
+            sizeBytes = 652184281L
         ),
         ModelFileDesc(
-            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/main/decoder.int8.onnx",
+            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main/decoder.int8.onnx",
             localName = "parakeet-decoder.onnx",
-            sizeBytes = 7257753L
+            sizeBytes = 11845275L
         ),
         ModelFileDesc(
-            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/main/joiner.int8.onnx",
+            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main/joiner.int8.onnx",
             localName = "parakeet-joiner.onnx",
-            sizeBytes = 1739080L
+            sizeBytes = 6355277L
         ),
         ModelFileDesc(
-            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8/resolve/main/tokens.txt",
+            url = "https://huggingface.co/csukuangfj/sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8/resolve/main/tokens.txt",
             localName = "parakeet-tokens.txt",
-            sizeBytes = 9384L
+            sizeBytes = 93939L
         ),
         ModelFileDesc(
             url = "https://huggingface.co/csukuangfj/vad/resolve/main/silero_vad.onnx",

@@ -17,8 +17,9 @@ android {
         minSdk = 24
         targetSdk = 35
         val runNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 0
+        val releaseVersionName = System.getenv("RELEASE_VERSION_NAME")
         versionCode = 2 + runNumber
-        versionName = if (runNumber > 0) "2.1.$runNumber" else "2.1"
+        versionName = releaseVersionName ?: if (runNumber > 0) "2.1.$runNumber" else "2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

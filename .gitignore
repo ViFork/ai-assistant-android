@@ -73,3 +73,6 @@ profile-results/
 lint-results-*.xml
 lint-results-debug.xml
 lint-results-release.xml
+
+# OpenHands file-based sub-agents
+.agents/
